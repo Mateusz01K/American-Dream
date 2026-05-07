@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>American Dream — Grill &amp; Steakhouse</title>
+  <link rel="icon" href="data:image/svg+xml,
+    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+    <text y='26' font-size='26'>🔥</text></svg>">
+  <link rel="stylesheet" href="colors_and_type.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav-logo">American <span>Dream</span></a>
+
+    <ul class="nav-links">
+      <li><a href="#menu"         data-i18n="nav.menu">Menu</a></li>
+      <li><a href="#reservation"  data-i18n="nav.reservation">Rezerwacja</a></li>
+      <li><a href="#testimonials" data-i18n="nav.reviews">Opinie</a></li>
+      <li><a href="#about"        data-i18n="nav.about">O nas</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <button class="lang-btn" id="langToggle">EN</button>
+      <a href="#reservation" class="nav-cta" data-i18n="nav.cta">Zarezerwuj Stolik</a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Otwórz menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav-drawer" id="nav-drawer">
+    <a href="#menu"         class="drawer-link" data-i18n="nav.menu">Menu</a>
+    <a href="#about"        class="drawer-link" data-i18n="nav.about">O nas</a>
+    <a href="#reservation"  class="drawer-link" data-i18n="nav.reservation">Rezerwacja</a>
+    <a href="#testimonials" class="drawer-link" data-i18n="nav.reviews">Opinie</a>
+  </div>
+
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-glow"></div>
+
+    <div class="hero-content container">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="eyebrow">Since 2018 · Warsaw, Kraków, Wrocław</span>
+      </div>
+
+      <h1 class="hero-headline headline-1" data-i18n-html="hero.headline">
+        Prawdziwe Amerykańskie smaki<br>w jednym <em>miejscu.</em>
+      </h1>
+
+      <p class="hero-lede lede" data-i18n-html="hero.lede">
+        Otwarty ogień. Dojrzewana wołowina. Bourbon bez lodu.<br>
+        Nie wymyślamy klasyków na nowo — po prostu robimy je jak trzeba.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">
+          <span data-i18n="hero.btn.menu">Zobacz Menu</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="#reservation" class="btn-ghost" data-i18n="hero.btn.reserve">Zarezerwuj Stolik</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label" data-i18n="stat.locations">Lokalizacje</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">38k+</div>
+        <div class="hero-stat-label" data-i18n="stat.guests">Zadowolonych gości</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4.9</div>
+        <div class="hero-stat-label" data-i18n="stat.rating">Średnia ocena</div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="1.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 9 6 6 6-6"/>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <div class="eyebrow" style="margin-bottom: var(--space-3);" data-i18n="menu.eyebrow">Nasze Menu</div>
+        <h2 class="section-title" data-i18n-html="menu.title">Wybór <em>szefa kuchni</em></h2>
+        <p class="section-sub" data-i18n="menu.sub">Każde danie to osobna historia. Wybierz swoje.</p>
+      </div>
+
+      <div class="menu-filters reveal">
+        <button class="filter-btn active" data-filter="all"     data-i18n="filter.all">Wszystko</button>
+        <button class="filter-btn"        data-filter="burger"  data-i18n="filter.burger">Burgery</button>
+        <button class="filter-btn"        data-filter="steak"   data-i18n="filter.steak">Steki</button>
+        <button class="filter-btn"        data-filter="ribs"    data-i18n="filter.ribs">Żeberka</button>
+        <button class="filter-btn"        data-filter="chicken" data-i18n="filter.chicken">Kurczak</button>
+        <button class="filter-btn"        data-filter="other"   data-i18n="filter.other">Inne</button>
+      </div>
+
+      <div class="menu-grid" id="menu-grid">
+
+        <!-- BURGERY -->
+        <div class="menu-card reveal" data-category="burger">
+          <div class="card-img-wrap">
+            <img src="dishes/Burgers/BBQ Burger.png" alt="BBQ Burger" loading="lazy" />
+            <div class="card-badge"><span class="badge-new" data-i18n="badge.bestseller">Bestseller</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.burger">Burger</span><span class="dot">·</span>
+              <span class="card-weight">280g</span>
+            </div>
+            <div class="card-name">BBQ Burger</div>
+            <div class="card-desc" data-i18n="desc.bbq-burger">Wołowina Black Angus, bekon dymiony, cheddar, sos BBQ własnej roboty, cebula prażona, brioche.</div>
+            <div class="card-footer">
+              <span class="card-price">42,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('BBQ Burger')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal" data-category="burger">
+          <div class="card-img-wrap">
+            <img src="dishes/Burgers/Bacon Cheeseburger.png" alt="Bacon Cheeseburger" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.burger">Burger</span><span class="dot">·</span>
+              <span class="card-weight">300g</span>
+            </div>
+            <div class="card-name">Bacon Cheeseburger</div>
+            <div class="card-desc" data-i18n="desc.bacon-cheese">Gruby placek wołowy, podwójny bekon, American cheese, musztarda, korniszony, bun maślany.</div>
+            <div class="card-footer">
+              <span class="card-price">44,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Bacon Cheeseburger')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal" data-category="burger">
+          <div class="card-img-wrap">
+            <img src="dishes/Burgers/Chicken Burger.png" alt="Chicken Burger" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.burger">Burger</span><span class="dot">·</span>
+              <span class="card-weight">260g</span>
+            </div>
+            <div class="card-name">Chicken Burger</div>
+            <div class="card-desc" data-i18n="desc.chicken-burger">Filet z kurczaka w chrupiącej panierce, sałata lodowa, pomidor, majonez czosnkowy, brioche.</div>
+            <div class="card-footer">
+              <span class="card-price">38,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Chicken Burger')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal" data-category="burger">
+          <div class="card-img-wrap">
+            <img src="dishes/Burgers/Classic Cheeseburger.png" alt="Classic Cheeseburger" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.burger">Burger</span><span class="dot">·</span>
+              <span class="card-weight">240g</span>
+            </div>
+            <div class="card-name">Classic Cheeseburger</div>
+            <div class="card-desc" data-i18n="desc.classic-cheese">Klasyczny placek wołowy, cheddar, sałata, pomidor, cebula, ketchup, musztarda.</div>
+            <div class="card-footer">
+              <span class="card-price">34,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Classic Cheeseburger')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal" data-category="burger">
+          <div class="card-img-wrap">
+            <img src="dishes/Burgers/Double Cheeseburger.png" alt="Double Cheeseburger" loading="lazy" />
+            <div class="card-badge"><span class="badge-new">Mega</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.burger">Burger</span><span class="dot">·</span>
+              <span class="card-weight">2×150g</span>
+            </div>
+            <div class="card-name">Double Cheeseburger</div>
+            <div class="card-desc" data-i18n="desc.double-cheese">Dwa placki smash, podwójny cheddar, karmelizowana cebula, sos special, bun sezamowy.</div>
+            <div class="card-footer">
+              <span class="card-price">48,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Double Cheeseburger')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal" data-category="burger">
+          <div class="card-img-wrap">
+            <img src="dishes/Burgers/Pulled Pork.png" alt="Pulled Pork Burger" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.burger">Burger</span><span class="dot">·</span>
+              <span class="card-weight">320g</span>
+            </div>
+            <div class="card-name">Pulled Pork Burger</div>
+            <div class="card-desc" data-i18n="desc.pulled-pork">Wieprzowina duszona 12 h, colesław własnej roboty, glazura BBQ smoke, dill pickles, brioche.</div>
+            <div class="card-footer">
+              <span class="card-price">40,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Pulled Pork Burger')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal" data-category="burger">
+          <div class="card-img-wrap">
+            <img src="dishes/Burgers/Spicy Burger.png" alt="Spicy Burger" loading="lazy" />
+            <div class="card-badge"><span class="badge-hot">Hot</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.burger">Burger</span><span class="dot">·</span>
+              <span class="card-weight">270g</span>
+            </div>
+            <div class="card-name">Spicy Burger</div>
+            <div class="card-desc" data-i18n="desc.spicy-burger">Wołowina, jalapeño smażone, sriracha mayo, pepper jack cheese, sałata, pomidor, chilli crisp.</div>
+            <div class="card-footer">
+              <span class="card-price">43,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Spicy Burger')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEKI -->
+        <div class="menu-card reveal" data-category="steak">
+          <div class="card-img-wrap">
+            <img src="dishes/Steaks/Steak New York Strip.png" alt="New York Strip" loading="lazy" />
+            <div class="card-badge"><span class="badge-new" data-i18n="badge.chefs-pick">Szef poleca</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.steak">Stek</span><span class="dot">·</span>
+              <span class="card-weight">280g</span>
+            </div>
+            <div class="card-name">New York Strip</div>
+            <div class="card-desc" data-i18n="desc.ny-strip">Polędwica nowojorska dojrzewana 28 dni, grillowana na węglu, sos chimichurri, frytki steak-cut.</div>
+            <div class="card-footer">
+              <span class="card-price">96,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('New York Strip')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal" data-category="steak">
+          <div class="card-img-wrap">
+            <img src="dishes/Steaks/Steak T-Bone.png" alt="T-Bone Steak" loading="lazy" />
+            <div class="card-badge"><span class="badge-new" data-i18n="badge.premium">Premium</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.steak">Stek</span><span class="dot">·</span>
+              <span class="card-weight">550g</span>
+            </div>
+            <div class="card-name">T-Bone Steak</div>
+            <div class="card-desc" data-i18n="desc.tbone">Klasyczny T-Bone dojrzewany 35 dni, masło ziołowe, sól fleur de sel, thyme, pieczone warzywa.</div>
+            <div class="card-footer">
+              <span class="card-price">138,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('T-Bone Steak')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal" data-category="steak">
+          <div class="card-img-wrap">
+            <img src="dishes/Steaks/Steak Sirloin.png" alt="Sirloin Steak" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.steak">Stek</span><span class="dot">·</span>
+              <span class="card-weight">300g</span>
+            </div>
+            <div class="card-name">Sirloin Steak</div>
+            <div class="card-desc" data-i18n="desc.sirloin">Polędwica sirloin dojrzewana 28 dni, grillowana na węglu, masło ziołowe, frytki steak-cut.</div>
+            <div class="card-footer">
+              <span class="card-price">88,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Sirloin Steak')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ŻEBERKA -->
+        <div class="menu-card reveal" data-category="ribs">
+          <div class="card-img-wrap">
+            <img src="dishes/Ribs/BBQ Ribs.png" alt="BBQ Ribs" loading="lazy" />
+            <div class="card-badge"><span class="badge-new" data-i18n="badge.bestseller">Bestseller</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.ribs">Żeberka</span><span class="dot">·</span>
+              <span class="card-weight">600g</span>
+            </div>
+            <div class="card-name">BBQ Ribs</div>
+            <div class="card-desc" data-i18n="desc.bbq-ribs">Żeberka wieprzowe low &amp; slow 6 h, glazura BBQ, frytki steak-cut, colesław, corn on the cob.</div>
+            <div class="card-footer">
+              <span class="card-price">72,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('BBQ Ribs')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal" data-category="ribs">
+          <div class="card-img-wrap">
+            <img src="dishes/Ribs/Beef Ribs.png" alt="Beef Ribs" loading="lazy" />
+            <div class="card-badge"><span class="badge-new" data-i18n="badge.premium">Premium</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.ribs">Żeberka</span><span class="dot">·</span>
+              <span class="card-weight">800g</span>
+            </div>
+            <div class="card-name">Beef Ribs</div>
+            <div class="card-desc" data-i18n="desc.beef-ribs">Wołowe żeberka wędzone 8 h na dębie, glazura whisky BBQ, puree ziemniaczane, grillowana kukurydza.</div>
+            <div class="card-footer">
+              <span class="card-price">94,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Beef Ribs')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal" data-category="ribs">
+          <div class="card-img-wrap">
+            <img src="dishes/Ribs/Smoked Ribs.png" alt="Smoked Ribs" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.ribs">Żeberka</span><span class="dot">·</span>
+              <span class="card-weight">700g</span>
+            </div>
+            <div class="card-name">Smoked Ribs</div>
+            <div class="card-desc" data-i18n="desc.smoked-ribs">Żeberka wędzone na zimno 10 h, glazura miodowo-chipotle, grillowana kukurydza, colesław.</div>
+            <div class="card-footer">
+              <span class="card-price">82,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Smoked Ribs')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KURCZAK -->
+        <div class="menu-card reveal" data-category="chicken">
+          <div class="card-img-wrap">
+            <img src="dishes/chicken/Chicken Wings.png" alt="Chicken Wings" loading="lazy" />
+            <div class="card-badge"><span class="badge-hot">Hot</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.chicken">Kurczak</span><span class="dot">·</span>
+              <span class="card-weight">6 szt.</span>
+            </div>
+            <div class="card-name">Chicken Wings</div>
+            <div class="card-desc" data-i18n="desc.wings">Skrzydełka w glazurze buffalo, sos rancherski, seler naciowy, chilli flakes.</div>
+            <div class="card-footer">
+              <span class="card-price">36,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Chicken Wings')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal" data-category="chicken">
+          <div class="card-img-wrap">
+            <img src="dishes/chicken/Chicken Tenders.png" alt="Chicken Tenders" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.chicken">Kurczak</span><span class="dot">·</span>
+              <span class="card-weight">5 szt.</span>
+            </div>
+            <div class="card-name">Chicken Tenders</div>
+            <div class="card-desc" data-i18n="desc.tenders">Chrupiące paski z fileta, panierka buttermilk, sos miodowo-musztardowy, colesław.</div>
+            <div class="card-footer">
+              <span class="card-price">32,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Chicken Tenders')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal" data-category="chicken">
+          <div class="card-img-wrap">
+            <img src="dishes/chicken/Fried Chicken.png" alt="Fried Chicken" loading="lazy" />
+            <div class="card-badge"><span class="badge-new">Comfort</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.chicken">Kurczak</span><span class="dot">·</span>
+              <span class="card-weight">350g</span>
+            </div>
+            <div class="card-name">Fried Chicken</div>
+            <div class="card-desc" data-i18n="desc.fried-chicken">Kurczak po południowemu, podwójna panierka, pikantny sos hot sauce, kiszone ogórki.</div>
+            <div class="card-footer">
+              <span class="card-price">38,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Fried Chicken')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- INNE -->
+        <div class="menu-card reveal" data-category="other">
+          <div class="card-img-wrap">
+            <img src="dishes/Other/Fries.png" alt="Fries" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.other">Inne</span><span class="dot">·</span>
+              <span class="card-weight">200g</span>
+            </div>
+            <div class="card-name">Steak-Cut Fries</div>
+            <div class="card-desc" data-i18n="desc.fries">Grube frytki z ziemniaka russet, sól morska, rosemary, sos cheddar na boku.</div>
+            <div class="card-footer">
+              <span class="card-price">16,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Steak-Cut Fries')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal" data-category="other">
+          <div class="card-img-wrap">
+            <img src="dishes/Other/Onion Rings.png" alt="Onion Rings" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.other">Inne</span><span class="dot">·</span>
+              <span class="card-weight">180g</span>
+            </div>
+            <div class="card-name">Crispy Onion Rings</div>
+            <div class="card-desc" data-i18n="desc.onion-rings">Cebula słodka w cieście piwnym, chrupiąca panierka, sos rancherski z jalapeño.</div>
+            <div class="card-footer">
+              <span class="card-price">18,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Crispy Onion Rings')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal" data-category="other">
+          <div class="card-img-wrap">
+            <img src="dishes/Other/Corn on the Cob.png" alt="Corn on the Cob" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.other">Inne</span><span class="dot">·</span>
+              <span class="card-weight">1 szt.</span>
+            </div>
+            <div class="card-name">Corn on the Cob</div>
+            <div class="card-desc" data-i18n="desc.corn">Kolba kukurydzy z grilla, masło chipotle, ser cotija, limonka, chili, kolendra.</div>
+            <div class="card-footer">
+              <span class="card-price">14,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Corn on the Cob')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal" data-category="other">
+          <div class="card-img-wrap">
+            <img src="dishes/Other/Hot Dog.png" alt="Hot Dog" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat" data-i18n="cat.other">Inne</span><span class="dot">·</span>
+              <span class="card-weight">200g</span>
+            </div>
+            <div class="card-name">Hot Dog</div>
+            <div class="card-desc" data-i18n="desc.hotdog">Kiełbaska wołowa w bułce brioche, musztarda, ketchup, karmelizowana cebula, korniszony.</div>
+            <div class="card-footer">
+              <span class="card-price">22,99 zł</span>
+              <button class="card-order-btn" onclick="addToast('Hot Dog')" data-i18n="card.order">Dodaj do koszyka</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /menu-grid -->
+    </div>
+  </section>
+
+
+  <!-- SPECIALS -->
+  <section class="specials">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow" style="margin-bottom: var(--space-3);" data-i18n="specials.eyebrow">Oferty specjalne</div>
+        <h2 class="section-title" data-i18n-html="specials.title">Wróć po <em>więcej</em></h2>
+      </div>
+      <div class="specials-grid">
+        <div class="special-card reveal">
+          <div class="special-header">
+            <div class="special-icon" style="color:#f5a623"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3"/><path d="m18.5 6 2.19 4.5a6.48 6.48 0 0 1-2.29 7.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5"/><circle cx="12.5" cy="8.5" r="2.5"/></svg></div>
+            <div class="special-title" data-i18n="special1.title">Happy Hour Steak</div>
+          </div>
+          <div class="special-desc" data-i18n="special1.desc">Każdy stek 20% taniej. Wtorek i środa, tylko przy barze — pierwsze miejsca, ostatni kawałek.</div>
+          <div class="special-detail" data-i18n="special1.detail">Wt–Śr · 17.00 – 19.00</div>
+        </div>
+        <div class="special-card reveal">
+          <div class="special-header">
+            <div class="special-icon" style="color:#f0c040"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6"/><path d="M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/></svg></div>
+            <div class="special-title" data-i18n="special2.title">Burger &amp; Beer</div>
+          </div>
+          <div class="special-desc" data-i18n="special2.desc">Dowolny burger + kufel craft beera z naszej listy. Cena zestaw bez kompromisów.</div>
+          <div class="special-detail" data-i18n="special2.detail">Cały tydzień · 42,99 zł</div>
+        </div>
+        <div class="special-card reveal">
+          <div class="special-header">
+            <div class="special-icon" style="color:#ff5a35"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg></div>
+            <div class="special-title" data-i18n="special3.title">Sunday Tomahawk</div>
+          </div>
+          <div class="special-desc" data-i18n="special3.desc">Niedzielny sharing dla dwojga: tomahawk, dwie strony, butelka czerwonego. Rezerwacja obowiązkowa.</div>
+          <div class="special-detail" data-i18n="special3.detail">Niedziela · od 18.00</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- RESERVATION -->
+  <section class="reservation" id="reservation">
+    <div class="reservation-bg"></div>
+    <div class="reservation-glow"></div>
+    <div class="container">
+      <div class="reservation-content reveal">
+        <div class="eyebrow" style="margin-bottom: var(--space-4);" data-i18n="res.eyebrow">Rezerwacja</div>
+        <h2 class="section-title" style="text-align:left;" data-i18n-html="res.title">Zarezerwuj <em>swój stolik</em></h2>
+        <p data-i18n="res.desc">Zadzwoń albo wypełnij formularz — potwierdzimy SMS-em w ciągu godziny.</p>
+
+        <form class="res-form" onsubmit="handleReservation(event)">
+          <div class="form-group">
+            <label class="form-label" data-i18n="form.name">Imię i nazwisko</label>
+            <input class="form-input" type="text" name="imie_nazwisko" data-i18n-placeholder="form.name.ph" placeholder="Jan Kowalski" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="form.phone">Telefon</label>
+            <input class="form-input" type="tel" name="telefon" placeholder="+48 600 000 000" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="form.date">Data</label>
+            <input class="form-input" type="date" name="data" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="form.time">Godzina</label>
+            <select class="form-select" name="godzina">
+              <option>17.00</option><option>17.30</option>
+              <option>18.00</option><option>18.30</option>
+              <option>19.00</option><option>19.30</option>
+              <option>20.00</option><option>20.30</option>
+              <option>21.00</option><option>21.30</option>
+              <option>22.00</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="form.guests">Liczba osób</label>
+            <select class="form-select" name="liczba_osob" id="guestsSelect">
+              <option data-i18n="guests.1">1 osoba</option>
+              <option data-i18n="guests.2">2 osoby</option>
+              <option data-i18n="guests.3">3 osoby</option>
+              <option data-i18n="guests.4">4 osoby</option>
+              <option data-i18n="guests.5">5 osób</option>
+              <option data-i18n="guests.6">6 osób</option>
+              <option data-i18n="guests.7">7–10 osób (event)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="form.location">Lokalizacja</label>
+            <select class="form-select" name="lokalizacja">
+              <option>Warszawa — Śródmieście</option>
+              <option>Kraków — Kazimierz</option>
+              <option>Wrocław — Stare Miasto</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" data-i18n="form.notes">Uwagi (opcjonalnie)</label>
+            <input class="form-input" type="text" name="uwagi" data-i18n-placeholder="form.notes.ph" placeholder="Urodziny, alergie, stolik przy oknie..." />
+          </div>
+          <div class="form-group form-submit">
+            <button type="submit" class="btn-primary" id="reserveBtn">
+              <span data-i18n="form.submit">Zarezerwuj Stolik</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                   fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow" style="margin-bottom: var(--space-3);" data-i18n="testi.eyebrow">Opinie gości</div>
+        <h2 class="section-title" data-i18n-html="testi.title">Co mówią <em>nasi goście</em></h2>
+      </div>
+      <div class="testi-carousel-wrap">
+        <button class="testi-btn testi-btn--prev" aria-label="Poprzednia opinia">&#8592;</button>
+        <div class="testi-track-clip">
+          <div class="testi-track" id="testiTrack">
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <div class="testi-quote">"Ribeye był absolutnie perfekcyjny — medium rare jak z książki. Obsługa nie pyta dwa razy. Wrócimy już w przyszłym tygodniu."</div>
+              <div class="testi-author">
+                <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=12" alt="Michał" loading="lazy" /></div>
+                <div><div class="testi-name">Michał K.</div><div class="testi-via">Google · Warszawa</div></div>
+              </div>
+            </div>
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <div class="testi-quote">"Double Smash to najlepszy burger w Krakowie. Bez dyskusji. Wygląd, smak, jakość mięsa — wszystko na miejscu. Miejsce jak z Nowego Jorku."</div>
+              <div class="testi-author">
+                <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=25" alt="Anna" loading="lazy" /></div>
+                <div><div class="testi-name">Anna W.</div><div class="testi-via">TripAdvisor · Kraków</div></div>
+              </div>
+            </div>
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <div class="testi-quote">"Tomahawk na urodziny żony — show od stołu do deski. Kelner wiedział wszystko o wołowinie. Takie miejsca się pamięta."</div>
+              <div class="testi-author">
+                <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=33" alt="Paweł" loading="lazy" /></div>
+                <div><div class="testi-name">Paweł R.</div><div class="testi-via">Google · Wrocław</div></div>
+              </div>
+            </div>
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <div class="testi-quote">"Zamówiłam Brisket i po pierwszym kęsie wiedziałam — to jest to. Powolne gotowanie, dym, struktura mięsa. Najlepsza wołowina jaką jadłam w Polsce."</div>
+              <div class="testi-author">
+                <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=47" alt="Karolina" loading="lazy" /></div>
+                <div><div class="testi-name">Karolina M.</div><div class="testi-via">Google · Poznań</div></div>
+              </div>
+            </div>
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <div class="testi-quote">"Świetna obsługa, klimat jak w prawdziwym steakhouse z Manhattanu. Polędwica była doskonała, a sosy domowe robią różnicę."</div>
+              <div class="testi-author">
+                <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=8" alt="Tomasz" loading="lazy" /></div>
+                <div><div class="testi-name">Tomasz B.</div><div class="testi-via">TripAdvisor · Gdańsk</div></div>
+              </div>
+            </div>
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <div class="testi-quote">"Urodziny tutaj to był strzał w dziesiątkę. Tomahawk do stołu robił wrażenie na wszystkich. Personel zadbał o każdy detal."</div>
+              <div class="testi-author">
+                <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=54" alt="Marta" loading="lazy" /></div>
+                <div><div class="testi-name">Marta S.</div><div class="testi-via">Google · Kraków</div></div>
+              </div>
+            </div>
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <div class="testi-quote">"Burger Truffle Edition to był eksperyment — skończyło się na tym, że zamówiłem drugi. Coś niesamowitego. Wróciłem dwa razy w tym samym tygodniu."</div>
+              <div class="testi-author">
+                <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=15" alt="Kacper" loading="lazy" /></div>
+                <div><div class="testi-name">Kacper J.</div><div class="testi-via">Google · Warszawa</div></div>
+              </div>
+            </div>
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <div class="testi-quote">"Côte de Boeuf dla dwóch — podzieliliśmy się i byliśmy zachwyceni. Mięso dojrzewane, krwiste jak trzeba, obsługa kulturalna i kompetentna."</div>
+              <div class="testi-author">
+                <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=62" alt="Joanna" loading="lazy" /></div>
+                <div><div class="testi-name">Joanna i Piotr</div><div class="testi-via">TripAdvisor · Wrocław</div></div>
+              </div>
+            </div>
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <div class="testi-quote">"Jako foodie odwiedziłem już chyba wszystkie steakhousy w Polsce. American Dream bije konkurencję jakością mięsa i podejściem do gościa."</div>
+              <div class="testi-author">
+                <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=3" alt="Rafał" loading="lazy" /></div>
+                <div><div class="testi-name">Rafał D.</div><div class="testi-via">Google · Łódź</div></div>
+              </div>
+            </div>
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <div class="testi-quote">"Rezerwacja na rocznicę — stolik przy oknie, świece, idealny stek. Kelnerka pamiętała nasze imiona przez cały wieczór. Klasa sama w sobie."</div>
+              <div class="testi-author">
+                <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=44" alt="Sylwia" loading="lazy" /></div>
+                <div><div class="testi-name">Sylwia i Marek</div><div class="testi-via">Google · Katowice</div></div>
+              </div>
+            </div>
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <div class="testi-quote">"Lunch biznesowy w American Dream — klient był pod wrażeniem. Jedzenie przyszło punktualnie, stek idealny, klimat profesjonalny. Polecam na spotkania."</div>
+              <div class="testi-author">
+                <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=21" alt="Bartosz" loading="lazy" /></div>
+                <div><div class="testi-name">Bartosz N.</div><div class="testi-via">TripAdvisor · Warszawa</div></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <button class="testi-btn testi-btn--next" aria-label="Następna opinia">&#8594;</button>
+      </div>
+      <div class="testi-dots" id="testiDots"></div>
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-img-wrap reveal">
+          <img src="dishes/Grill.png" alt="Grill American Dream" loading="lazy" />
+          <div class="about-img-badge">
+            <div class="caption" data-i18n="about.badge">Otwarte od 2018</div>
+          </div>
+        </div>
+
+        <div class="about-text reveal">
+          <span class="eyebrow" data-i18n="about.eyebrow">O American Dream</span>
+          <h2 data-i18n-html="about.title">Grillujemy nad<br><em>otwartym ogniem.</em></h2>
+          <p data-i18n="about.p1">
+            American Dream to nie restauracja — to scena. Każde danie podajemy pod ciepłym reflektorem,
+            każde mięso dojrzewa przez minimum 28 dni. To jest prawdziwa rzecz.
+          </p>
+          <p data-i18n="about.p2">
+            Nasi szefowie kuchni szkolili się w Teksasie i Nowym Jorku. Bourbon mamy z Kentucky.
+            Wołowinę od polskich hodowców, którzy rozumieją, że dobre mięso nie potrzebuje wymówek.
+          </p>
+
+          <div class="about-pillars">
+            <div class="about-pillar">
+              <div class="about-pillar-title" data-i18n="pillar1.title">28+ dni</div>
+              <div class="about-pillar-sub" data-i18n="pillar1.sub">Dojrzewanie wołowiny</div>
+            </div>
+            <div class="about-pillar">
+              <div class="about-pillar-title" data-i18n="pillar2.title">Drewno dębowe</div>
+              <div class="about-pillar-sub" data-i18n="pillar2.sub">Grillujemy na żywym ogniu</div>
+            </div>
+            <div class="about-pillar">
+              <div class="about-pillar-title" data-i18n="pillar3.title">Dziennie świeże</div>
+              <div class="about-pillar-sub" data-i18n="pillar3.sub">Zero mrożonek w menu</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div>
+          <div class="footer-brand-name">American <span>Dream</span></div>
+          <div class="footer-tagline" data-i18n="footer.tagline">Premium American grill. Dark room, glowing plate, real thing. Trzecia lokalizacja — Wrocław — otwarta 2024.</div>
+          <div class="footer-hours">
+            <div class="footer-hours-title" data-i18n="footer.hours.title">Godziny otwarcia</div>
+            <p data-i18n-html="footer.hours.1"><strong>Pon–Czw</strong> 17.00 – 23.00</p>
+            <p data-i18n-html="footer.hours.2"><strong>Pt–Sob</strong>  16.00 – 00.00</p>
+            <p data-i18n-html="footer.hours.3"><strong>Niedziela</strong> 16.00 – 22.00</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title" data-i18n="footer.col.locations">Lokalizacje</div>
+          <ul class="footer-links">
+            <li><a href="#">Warszawa — Chmielna 22</a></li>
+            <li><a href="#">Kraków — Szeroka 14</a></li>
+            <li><a href="#">Wrocław — Świdnicka 8</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title" data-i18n="footer.col.contact">Kontakt</div>
+          <ul class="footer-links">
+            <li><a href="tel:+48221234567">+48 22 123 45 67</a></li>
+            <li><a href="mailto:hello@americandream.pl">hello@americandream.pl</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Uber Eats</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy" data-i18n="footer.copy">© 2024 American Dream Sp. z o.o. · Wszelkie prawa zastrzeżone.</div>
+        <div class="footer-legal">
+          <a href="#" data-i18n="footer.privacy">Polityka prywatności</a>
+          <a href="#" data-i18n="footer.terms">Regulamin</a>
+          <a href="#" data-i18n="footer.cookies">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <div class="toast-icon">✓</div>
+    <div>
+      <div class="toast-text" id="toast-text">Dodano do koszyka</div>
+      <div class="toast-sub" data-i18n="toast.sub">American Dream · Dostawa wkrótce</div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ── Base palette ───────────────────────────────────────────────────── */
+  --black:        #07080b;
+  --graphite-900: #0d0f14;
+  --graphite-800: #14171f;
+  --graphite-700: #1c2029;
+  --graphite-600: #262b36;
+  --graphite-500: #3a4050;
+  --navy-900:     #0a1224;
+  --navy-800:     #101a30;
+
+  /* ── Brand accent: warm amber ───────────────────────────────────────── */
+  --amber-50:   #fff6e6;
+  --amber-100:  #ffe6b8;
+  --amber-200:  #ffd485;
+  --amber-300:  #ffc157;
+  --amber-400:  #ffaa2b;
+  --amber-500:  #f59112;
+  --amber-600:  #d97506;
+  --amber-700:  #a85804;
+  --amber-800:  #6e3a02;
+
+  /* ── Secondary accent: oxblood ──────────────────────────────────────── */
+  --ember-500:  #c2410c;
+  --ember-600:  #9a3412;
+  --ember-700:  #7c2d12;
+
+  /* ── Cream ──────────────────────────────────────────────────────────── */
+  --cream-50:   #fbf6ec;
+  --cream-100:  #f3ead6;
+  --cream-200:  #e6d8b6;
+
+  /* ── Semantic tokens ────────────────────────────────────────────────── */
+  --bg-page:       var(--black);
+  --bg-stage:      var(--graphite-900);
+  --bg-surface:    var(--graphite-800);
+  --bg-raised:     var(--graphite-700);
+  --bg-inset:      #0a0c11;
+
+  --fg-1:          var(--cream-50);
+  --fg-2:          #c8c2b4;
+  --fg-3:          #8a8678;
+  --fg-4:          #5a5749;
+  --fg-on-amber:   #1a0e00;
+
+  --border-1:      rgba(245, 145, 18, 0.12);
+  --border-2:      rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 213, 133, 0.28);
+
+  --accent:        var(--amber-500);
+  --accent-hover:  var(--amber-400);
+  --accent-press:  var(--amber-600);
+  --accent-glow:   rgba(245, 145, 18, 0.45);
+
+  /* ── Glow ───────────────────────────────────────────────────────────── */
+  --glow-stage: radial-gradient(
+    ellipse 80% 60% at 50% 40%,
+    rgba(245, 145, 18, 0.18) 0%,
+    rgba(245, 145, 18, 0.08) 25%,
+    rgba(13, 15, 20, 0) 60%
+  );
+  --glow-soft: radial-gradient(
+    ellipse 60% 50% at 50% 50%,
+    rgba(255, 213, 133, 0.10) 0%,
+    rgba(13, 15, 20, 0) 70%
+  );
+  --glow-vignette: radial-gradient(
+    ellipse 100% 100% at 50% 50%,
+    transparent 40%,
+    rgba(7, 8, 11, 0.85) 100%
+  );
+
+  /* ── Fonts ──────────────────────────────────────────────────────────── */
+  --font-display: 'Playfair Display', 'Times New Roman', Georgia, serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  /* ── Type scale ─────────────────────────────────────────────────────── */
+  --text-xs:    12px;
+  --text-sm:    14px;
+  --text-base:  16px;
+  --text-md:    18px;
+  --text-lg:    20px;
+  --text-xl:    24px;
+  --text-2xl:   32px;
+  --text-3xl:   44px;
+  --text-4xl:   64px;
+  --text-5xl:   88px;
+  --text-6xl:   120px;
+
+  /* ── Leading & tracking ─────────────────────────────────────────────── */
+  --leading-tight:   1.05;
+  --leading-snug:    1.2;
+  --leading-normal:  1.5;
+  --leading-loose:   1.7;
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.08em;
+  --tracking-eyebrow: 0.24em;
+
+  /* ── Spacing (4px base) ─────────────────────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  /* ── Radii ──────────────────────────────────────────────────────────── */
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   20px;
+  --radius-pill: 999px;
+
+  /* ── Borders ────────────────────────────────────────────────────────── */
+  --hairline:      1px solid var(--border-2);
+  --hairline-warm: 1px solid var(--border-1);
+
+  /* ── Shadows ────────────────────────────────────────────────────────── */
+  --shadow-1: 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-2: 0 4px 12px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.02);
+  --shadow-3: 0 12px 32px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.03);
+  --shadow-4: 0 24px 64px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.04);
+  --shadow-glow:    0 0 32px var(--accent-glow);
+  --shadow-glow-sm: 0 0 12px rgba(245, 145, 18, 0.35);
+  --shadow-inset:   inset 0 1px 0 rgba(255,255,255,0.04), inset 0 -1px 0 rgba(0,0,0,0.4);
+
+  /* ── Motion ─────────────────────────────────────────────────────────── */
+  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in:    cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:   140ms;
+  --dur-base:   240ms;
+  --dur-slow:   480ms;
+  --dur-reveal: 800ms;
+
+  /* ── Layout ─────────────────────────────────────────────────────────── */
+  --max-w-prose:   64ch;
+  --max-w-content: 1280px;
+  --max-w-wide:    1440px;
+}
+
+/* ── Typography classes ─────────────────────────────────────────────────── */
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.headline-1 {
+  font-family: var(--font-display);
+  font-size: var(--text-6xl);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+}
+
+.headline-2 {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+}
+
+.headline-3 {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  color: var(--fg-1);
+}
+
+.headline-4 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  color: var(--fg-1);
+}
+
+.dish-name {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--fg-1);
+}
+
+.lede {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: 300;
+  line-height: var(--leading-loose);
+  color: var(--fg-2);
+}
+
+.body-text {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: var(--leading-normal);
+  color: var(--fg-2);
+}
+
+.small-text {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: var(--leading-normal);
+  color: var(--fg-3);
+}
+
+.price {
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  font-weight: 500;
+  font-feature-settings: 'tnum';
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.text-emph {
+  font-style: italic;
+  font-family: var(--font-display);
+  color: var(--amber-200);
+}
+
+/* ── Base reset ─────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--fg-1);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
